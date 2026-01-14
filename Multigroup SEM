@@ -1,0 +1,76 @@
+clear
+use "U:\2025_ind_Unisante_Lausanne\Export\SEM analysis.dta"
+log using "U:\2025_ind_Unisante_Lausanne\Export\30 Nov 2025.smcl"
+
+tab working_hour_gp
+tab working_hour_gp, nolab
+
+gen underwork = (working_hour_gp == 1)
+gen overwork = (working_hour_gp == 3)
+
+tab underwork position_group, chi
+tab overwork position_group, chi
+
+regress job_demand_score underwork overwork
+regress bat_mean underwork overwork
+
+tab burnout_cat position_group, chi
+tab burnout_cat position_group, chi col
+
+log close
+
+****ML (none)
+log using "U:\2025_ind_Unisante_Lausanne\Export\30 Nov 2025 part 2.smcl"
+sembuilder "U:\2025_ind_Unisante_Lausanne\Export\24 Nov 2025\ML\factor for multigroup sem (working hours group).stsem"
+sem (Job_demand -> Burnout, ) (Job_demand -> Work_engage, ) (Job_demand -> overwork, ) (Job_demand -> illegitimate_tasks_score, ) (Job_demand -> job_insecurity_score, ) (Job_demand -> interpersonal_conflict_score, ) (Job_demand -> work_family_score, ) (Job_resource -> Burnout, ) (Job_resource -> Work_engage, ) (Job_resource -> job_control_score, ) (Job_resource -> predictability_score, ) (Job_resource -> role_clarity_score, ) (Job_resource -> emotional_support_score, ) (Job_resource -> sense_of_community_score, ) (Burnout -> burnout_9, ) (Burnout -> burnout_10, ) (Burnout -> burnout_11, ) (Burnout -> burnout_8, ) (Burnout -> burnout_1, ) (Burnout -> burnout_2, ) (Burnout -> burnout_3, ) (Burnout -> burnout_4, ) (Burnout -> burnout_5, ) (Burnout -> burnout_6, ) (Burnout -> burnout_7, ) (Burnout -> burnout_12, ) (Work_engage -> work_engage_1, ) (Work_engage -> work_engage_2, ) (Work_engage -> work_engage_3, ) (Age -> Burnout, ) (female -> Burnout, ) (contract_num -> Burnout, ), covstruct(_lexogenous, diagonal) cov(_lexogenous*_oexogenous@0) group(position_group) ginvariant(none) standardized latent(Job_demand Job_resource Burnout Work_engage ) cov( female*Age) nocapslatent
+estat gof, stats(all)
+estat ggof
+estat ginvariant
+estat ginvariant, showpclass(none)
+estat eqgof
+log close
+
+****ML (mcoef)
+log using "U:\2025_ind_Unisante_Lausanne\Export\1 Dec 2025\ML\30 Nov 2025 ML (Mcoef).smcl"
+sem (Job_demand -> Burnout, ) (Job_demand -> Work_engage, ) (Job_demand -> overwork, ) (Job_demand -> illegitimate_tasks_score, ) (Job_demand -> job_insecurity_score, ) (Job_demand -> interpersonal_conflict_score, ) (Job_demand -> work_family_score, ) (Job_resource -> Burnout, ) (Job_resource -> Work_engage, ) (Job_resource -> job_control_score, ) (Job_resource -> predictability_score, ) (Job_resource -> role_clarity_score, ) (Job_resource -> emotional_support_score, ) (Job_resource -> sense_of_community_score, ) (Burnout -> burnout_9, ) (Burnout -> burnout_10, ) (Burnout -> burnout_11, ) (Burnout -> burnout_8, ) (Burnout -> burnout_1, ) (Burnout -> burnout_2, ) (Burnout -> burnout_3, ) (Burnout -> burnout_4, ) (Burnout -> burnout_5, ) (Burnout -> burnout_6, ) (Burnout -> burnout_7, ) (Burnout -> burnout_12, ) (Work_engage -> work_engage_1, ) (Work_engage -> work_engage_2, ) (Work_engage -> work_engage_3, ) (Age -> Burnout, ) (female -> Burnout, ) (contract_num -> Burnout, ), covstruct(_lexogenous, diagonal) cov(_lexogenous*_oexogenous@0) group(position_group) ginvariant(mcoef) standardized latent(Job_demand Job_resource Burnout Work_engage ) cov( female*Age) nocapslatent
+estat gof, stats(all)
+estat ggof
+estat ginvariant
+estat ginvariant, showpclass(mcoef)
+estat eqgof
+log close
+
+
+****ML (scoef)
+log using "U:\2025_ind_Unisante_Lausanne\Export\1 Dec 2025\ML\30 Nov 2025 ML (Scoef).smcl"
+sem (Job_demand -> Burnout, ) (Job_demand -> Work_engage, ) (Job_demand -> overwork, ) (Job_demand -> illegitimate_tasks_score, ) (Job_demand -> job_insecurity_score, ) (Job_demand -> interpersonal_conflict_score, ) (Job_demand -> work_family_score, ) (Job_resource -> Burnout, ) (Job_resource -> Work_engage, ) (Job_resource -> job_control_score, ) (Job_resource -> predictability_score, ) (Job_resource -> role_clarity_score, ) (Job_resource -> emotional_support_score, ) (Job_resource -> sense_of_community_score, ) (Burnout -> burnout_9, ) (Burnout -> burnout_10, ) (Burnout -> burnout_11, ) (Burnout -> burnout_8, ) (Burnout -> burnout_1, ) (Burnout -> burnout_2, ) (Burnout -> burnout_3, ) (Burnout -> burnout_4, ) (Burnout -> burnout_5, ) (Burnout -> burnout_6, ) (Burnout -> burnout_7, ) (Burnout -> burnout_12, ) (Work_engage -> work_engage_1, ) (Work_engage -> work_engage_2, ) (Work_engage -> work_engage_3, ) (Age -> Burnout, ) (female -> Burnout, ) (contract_num -> Burnout, ), covstruct(_lexogenous, diagonal) cov(_lexogenous*_oexogenous@0) group(position_group) ginvariant(scoef) standardized latent(Job_demand Job_resource Burnout Work_engage ) cov( female*Age) nocapslatent
+estat gof, stats(all)
+estat ggof
+estat ginvariant
+estat ginvariant, showpclass(scoef)
+estat eqgof
+log close
+
+
+****ML (all)
+log using "U:\2025_ind_Unisante_Lausanne\Export\1 Dec 2025\ML\30 Nov 2025 ML (All).smcl"
+sem (Job_demand -> Burnout, ) (Job_demand -> Work_engage, ) (Job_demand -> overwork, ) (Job_demand -> illegitimate_tasks_score, ) (Job_demand -> job_insecurity_score, ) (Job_demand -> interpersonal_conflict_score, ) (Job_demand -> work_family_score, ) (Job_resource -> Burnout, ) (Job_resource -> Work_engage, ) (Job_resource -> job_control_score, ) (Job_resource -> predictability_score, ) (Job_resource -> role_clarity_score, ) (Job_resource -> emotional_support_score, ) (Job_resource -> sense_of_community_score, ) (Burnout -> burnout_9, ) (Burnout -> burnout_10, ) (Burnout -> burnout_11, ) (Burnout -> burnout_8, ) (Burnout -> burnout_1, ) (Burnout -> burnout_2, ) (Burnout -> burnout_3, ) (Burnout -> burnout_4, ) (Burnout -> burnout_5, ) (Burnout -> burnout_6, ) (Burnout -> burnout_7, ) (Burnout -> burnout_12, ) (Work_engage -> work_engage_1, ) (Work_engage -> work_engage_2, ) (Work_engage -> work_engage_3, ) (Age -> Burnout, ) (female -> Burnout, ) (contract_num -> Burnout, ), covstruct(_lexogenous, diagonal) cov(_lexogenous*_oexogenous@0) group(position_group) ginvariant(all) standardized latent(Job_demand Job_resource Burnout Work_engage ) cov( female*Age) nocapslatent
+estat gof, stats(all)
+estat ggof
+estat ginvariant
+estat ginvariant, showpclass(all)
+estat eqgof
+graph export "U:\2025_ind_Unisante_Lausanne\Export\1 Dec 2025\ML\Path diagram (SEM) ML all.png", as(png) name("factor")
+log close
+
+****ML (mcoef mcons)
+log using "U:\2025_ind_Unisante_Lausanne\Export\1 Dec 2025\ML\30 Nov 2025 ML (Mcoef mcons).smcl"
+sembuilder "U:\2025_ind_Unisante_Lausanne\Export\1 Dec 2025\Path diagram (SEM).stsem"
+sem (Job_demand -> Burnout, ) (Job_demand -> Work_engage, ) (Job_demand -> overwork, ) (Job_demand -> illegitimate_tasks_score, ) (Job_demand -> job_insecurity_score, ) (Job_demand -> interpersonal_conflict_score, ) (Job_demand -> work_family_score, ) (Job_resource -> Burnout, ) (Job_resource -> Work_engage, ) (Job_resource -> job_control_score, ) (Job_resource -> predictability_score, ) (Job_resource -> role_clarity_score, ) (Job_resource -> emotional_support_score, ) (Job_resource -> sense_of_community_score, ) (Burnout -> burnout_9, ) (Burnout -> burnout_10, ) (Burnout -> burnout_11, ) (Burnout -> burnout_8, ) (Burnout -> burnout_1, ) (Burnout -> burnout_2, ) (Burnout -> burnout_3, ) (Burnout -> burnout_4, ) (Burnout -> burnout_5, ) (Burnout -> burnout_6, ) (Burnout -> burnout_7, ) (Burnout -> burnout_12, ) (Work_engage -> work_engage_1, ) (Work_engage -> work_engage_2, ) (Work_engage -> work_engage_3, ) (Age -> Burnout, ) (female -> Burnout, ) (contract_num -> Burnout, ), covstruct(_lexogenous, diagonal) cov(_lexogenous*_oexogenous@0) group(position_group) ginvariant(mcoef mcons) standardized latent(Job_demand Job_resource Burnout Work_engage ) cov( female*Age) nocapslatent
+estat gof, stats(all)
+estat ggof
+estat ginvariant
+estat ginvariant, showpclass(mcoef mcons)
+estat eqgof
+graph export "U:\2025_ind_Unisante_Lausanne\Export\1 Dec 2025\ML\Path diagram (SEM) ML (mcoef mcons).jpg", as(jpg) name("Path") quality(90)
+log close
